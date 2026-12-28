@@ -175,7 +175,7 @@ h1,h2,h3,h4{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
 <details id="help" open><summary>Com funciona</summary><ul>
 <li><b>El viatge:</b> avança parada a parada amb <i>Segueix</i> i torna amb <i>Enrere</i>.</li>
 <li><b>Les rutes:</b> a Barcelona tries el camí (l’or, les espècies i la seda, Europa o tot el viatge) i a Jerusalem i Constantinoble el pots canviar.</li>
-<li><b>Els encàrrecs (opcional):</b> activa’ls a Barcelona o a l’índex. Recull cada objecte, llegeix la pista i lliura’l a la parada on creguis que l’esperen.</li>
+<li><b>Les missions (opcionals):</b> quan triïs la ruta et preguntem si vols jugar (també les pots activar a l’índex). Recull cada objecte, llegeix la pista i lliura’l a la parada on creguis que l’esperen.</li>
 <li><b>El mapa:</b> arrossega’l per moure’t i fes pinça, o toca <i>+</i> i <i>−</i>, per ampliar. Toca un número per anar a aquella parada.</li>
 <li><b>Gira:</b> l’Atles es llegia al voltant d’una taula i molts noms estan cap per avall.</li>
 <li><b>Ciutats:</b> mostra els noms transcrits. Toca’n un per veure què és.</li>
@@ -377,7 +377,7 @@ function toc(open){$("toc").hidden=!open;$("idx").setAttribute("aria-expanded",o
  {const b=document.createElement("button");b.className="pre";b.textContent="Què és l'Atles? Crèdits i fonts";b.onclick=()=>{toc(false);cover(true)};t.insertBefore(b,z)}
  {const b=document.createElement("button");b.className="pre";b.textContent="Com funciona";b.onclick=()=>{toc(false);cover(true);$("help").open=true;$("help").scrollIntoView()};t.insertBefore(b,z)}
  [["El teu signe, al teu cos","hz"],["Calcula la Pasqua","hp"],["D’on ho sabien?","ho"]].forEach(([n,id])=>{const b=document.createElement("button");b.className="pre";b.textContent=n;b.onclick=()=>{toc(false);goTo(id)};t.appendChild(b)});
- if(game.on)chest(t);else{const b=document.createElement("button");b.className="pre";b.textContent="Juga als encàrrecs del viatge";b.onclick=()=>{game.on=true;saveGame();toc(true)};t.appendChild(b)}
+ if(game.on)chest(t);else{const b=document.createElement("button");b.className="pre";b.textContent="Juga a les missions del viatge";b.onclick=()=>{game.on=true;asked=true;saveGame();show(cur);toc(true)};t.appendChild(b)}
  ET.forEach((e,k)=>{const d=document.createElement("details");d.open=k===etOf(cur);
   d.innerHTML=`<summary><span>${k+1}. ${e.n}</span><small>${S.slice(e.a,e.b+1).filter((_,j)=>got.has(e.a+j)).length}/${e.b-e.a+1}</small></summary>`;
   for(let i=e.a;i<=e.b;i++){const b=document.createElement("button");b.textContent=`${i+1}. ${S[i].n}`;if(i===cur)b.setAttribute("aria-current","step");else if(got.has(i))b.className="seen";b.onclick=()=>{toc(false);show(i)};d.appendChild(b)}
@@ -404,9 +404,9 @@ function forks(i){
  return null}
 const JUMP={[`0>${at("Alexandria")}`]:[[1300,900],[1800,1010]],[`0>${at("Constantinoble")}`]:[[1300,860],[1700,940],[1850,760]],
  [`${at("Jerusalem")}>${at("Constantinoble")}`]:[[2224,956],[2080,900],[1980,760]],[`${at("Constantinoble")}>${at("El mont Sinaí")}`]:[[1980,760],[2078,1067]]};
-/* encàrrecs opcionals */
+/* missions opcionals */
 const QUESTS=[
-{id:"atles",from:"Barcelona",to:"París",obj:"L’Atles embolicat",ask:"Un missatger reial et confia un gran embolcall: «Són unes taules pintades amb tot el món. Són per a un rei.»",clue:"El rei que les espera parla francès.",done:"L’atles va anar a parar a la biblioteca del rei de França: el 1380 ja hi figurava, i avui el conserva la Bibliothèque nationale de France. Un document de 1381 recull que l’infant Joan enviava un mapamundi al rei de França."},
+{id:"atles",from:"Mallorca",to:"París",obj:"L’Atles embolicat",ask:"Al taller de Mallorca, un missatger reial et confia un gran embolcall: «Són unes taules pintades amb tot el món. Són per a un rei.»",clue:"El rei que les espera parla francès.",done:"L’atles va anar a parar a la biblioteca del rei de França: el 1380 ja hi figurava, i avui el conserva la Bibliothèque nationale de France. Un document de 1381 recull que l’infant Joan enviava un mapamundi al rei de França."},
 {id:"sal",from:"El pas de Darha",to:"Musse Melly, senyor de l'or",obj:"Una placa de sal",ask:"Un caravaner et carrega una placa de sal: «Al sud val molt. Porta-la on tenen més or que sal.»",clue:"Busca el senyor que ensenya una peça d’or.",done:"A les rutes del Sàhara, la sal del desert es bescanviava per l’or del Sudan. Als països del sud la sal era escassa i molt preuada."},
 {id:"or",from:"Musse Melly, senyor de l'or",to:"El soldà de Babilònia",obj:"L’or de Mali",ask:"El senyor de Mali et confia un sac d’or: «Hi ha un soldà que encara se’n recorda, del meu or. Porta-li’n.»",clue:"Un soldà l’espera vora el Nil.",done:"El 1324 Mansa Musa, rei de Mali, va passar pel Caire camí de la Meca i hi va repartir tant d’or que el seu valor va baixar. El «soldà de Babilònia» del mapa és el sultà d’Egipte: es donava el nom de Babilònia al Caire."},
 {id:"reis",from:"Els Reis d'Orient",to:"Colònia",obj:"El cofre dels tres Reis",ask:"Un vell guardià et dona un cofre: «És dels tres Reis. Porta’l on avui diuen que reposen.»",clue:"Avui es veneren en una gran ciutat vora el Rin.",done:"Segons la tradició, les relíquies dels tres Reis es van traslladar de Milà a Colònia el 1164, i encara es veneren a la catedral. L’Atles els pinta vius, a cavall, camí de Betlem."},
@@ -419,29 +419,31 @@ const QUESTS=[
 let game={on:false,has:[],done:[]};try{const g=JSON.parse(localStorage.getItem("atlesEnc"));if(g&&Array.isArray(g.has)&&Array.isArray(g.done))game=g}catch(e){}
 function saveGame(){try{localStorage.setItem("atlesEnc",JSON.stringify(game))}catch(e){}}
 const medal=n=>`<img class="medal" alt="" src="${IM[D[n].im[0].join(",")]||(full.naturalWidth?cut(D[n].im[0]):"")}">`,tries={};
-const tally=()=>`Encàrrecs fets: ${game.done.length} de ${QUESTS.length}`;
+const tally=()=>`Missions complertes: ${game.done.length} de ${QUESTS.length}`;
+let asked=false;
+function ask(c,go){const m=document.createElement("div");m.className="play";
+ m.innerHTML=`<h3>Vols fer el viatge jugant i complint missions?</h3><button data-mode="1"><b>Sí, vull jugar</b><br>Recull objectes i porta’ls on toca</button><button data-mode="0"><b>No, només vull viatjar</b><br>Mirar, llegir i descobrir</button>`;
+ c.querySelectorAll(".nav,.fork,.nav~.src,.play").forEach(e=>e.hidden=true);c.querySelector(".nav").after(m);m.scrollIntoView({block:"nearest"});
+ for(const x of m.querySelectorAll("[data-mode]"))x.onclick=()=>{asked=true;game.on=x.dataset.mode==="1";saveGame();go()}}
 function playBox(i,won){const c=$("card");c.querySelector(".play")?.remove();if(!c.querySelector(".nav"))return;
  const b=document.createElement("div");b.className="play";const n=S[i].n;let h="";
- if(!game.on){if(i!==0)return;h=`<h3>Vols jugar?</h3><p>Pel camí et faran encàrrecs: recull-los i porta’ls on toqui. És opcional.</p><button data-on>Accepta el repte</button>`}
+ if(!game.on)return;
  else{
-  if(won)h+=`${medal(won.to)}<h3>Encàrrec fet: ${won.obj}</h3><p>${won.done}</p><p><b>${game.done.length===QUESTS.length?"Els has fet tots. Ets el missatger de Cresques!":tally()+"."}</b></p><p class="msg">L’encàrrec és inventat; el rerefons és històric.</p>`;
-  for(const q of QUESTS)if(q.from===n&&!game.has.includes(q.id)&&!game.done.includes(q.id))h+=`${medal(n)}<h3>Tens un encàrrec</h3><p>${q.ask}</p><button data-take="${q.id}">Accepta l’encàrrec</button>`;
+  if(won)h+=`${medal(won.to)}<h3>Missió complerta: ${won.obj}</h3><p>${won.done}</p><p><b>${game.done.length===QUESTS.length?"Les has complert totes. Ets el missatger de Cresques!":tally()+"."}</b></p><p class="msg">La missió és inventada; el rerefons és històric.</p>`;
+  for(const q of QUESTS)if(q.from===n&&!game.has.includes(q.id)&&!game.done.includes(q.id))h+=`${medal(n)}<h3>Tens una missió</h3><p>${q.ask}</p><button data-take="${q.id}">Accepta la missió</button>`;
   const bag=QUESTS.filter(q=>game.has.includes(q.id));
   if(bag.length){h+=`<h3>La teva bossa</h3>`;for(const q of bag)h+=`<div class="item"><p><b>${q.obj}</b><br>${q.clue}</p>${q.from===n?"":`<button data-give="${q.id}">Lliura-ho aquí</button><p class="msg" role="status"></p>`}</div>`}
-  if(i===0)h+=`<p class="msg">${tally()}. El quadern és a l’índex.</p><button data-off>Deixa de jugar</button>`;
  }
- if(!h)return;b.innerHTML=h;c.querySelector(".nav").after(b);
- b.querySelector("[data-on]")?.addEventListener("click",()=>{game.on=true;saveGame();playBox(i)});
- b.querySelector("[data-off]")?.addEventListener("click",()=>{game.on=false;saveGame();playBox(i)});
+ if(!h)return;b.innerHTML=h;(c.querySelector(".fork")||c.querySelector(".nav")).after(b);
  for(const a of b.querySelectorAll("[data-take]"))a.onclick=()=>{game.has.push(a.dataset.take);saveGame();playBox(i)};
  for(const a of b.querySelectorAll("[data-give]"))a.onclick=()=>{const q=QUESTS.find(q=>q.id===a.dataset.give);
   if(q.to!==n){tries[q.id]=(tries[q.id]||0)+1;a.disabled=true;a.nextElementSibling.textContent="Aquí no l’esperen."+(tries[q.id]>2?` Més pistes: és a l’etapa «${ET[etOf(at(q.to))].n}».`:" Torna a llegir la pista.");return}
   game.has=game.has.filter(x=>x!==q.id);game.done.push(q.id);saveGame();playBox(i,q)}}
-function chest(t){const d=document.createElement("details");d.open=true;d.className="chest";d.innerHTML=`<summary><span>El meu quadern d’encàrrecs</span><small>${game.done.length}/${QUESTS.length}</small></summary>`;
+function chest(t){const d=document.createElement("details");d.open=true;d.className="chest";d.innerHTML=`<summary><span>El meu quadern de missions</span><small>${game.done.length}/${QUESTS.length}</small></summary>`;
  for(const q of QUESTS){const b=document.createElement("button"),ok=game.done.includes(q.id),has=game.has.includes(q.id),go=ok?q.to:q.from;
-  b.innerHTML=ok?`${medal(q.to)}<span>${q.obj}: lliurat a: ${q.to}</span>`:has?`${medal(q.from)}<span>${q.obj}, a la bossa. ${q.clue}</span>`:`<span class="medal no">?</span><span>Un encàrrec t’espera a: ${q.from}</span>`;
+  b.innerHTML=ok?`${medal(q.to)}<span>${q.obj}: lliurat a: ${q.to}</span>`:has?`${medal(q.from)}<span>${q.obj}, a la bossa. ${q.clue}</span>`:`<span class="medal no">?</span><span>Una missió t’espera a: ${q.from}</span>`;
   b.onclick=()=>{toc(false);show(at(go))};d.appendChild(b)}
- const off=document.createElement("button");off.textContent="Comença els encàrrecs de nou";off.onclick=()=>{game.has=[];game.done=[];for(const k in tries)delete tries[k];saveGame();toc(true)};d.appendChild(off);t.appendChild(d)}
+ const off=document.createElement("button");off.textContent="Comença les missions de nou";off.onclick=()=>{game.has=[];game.done=[];for(const k in tries)delete tries[k];saveGame();toc(true)};d.appendChild(off);const q=document.createElement("button");q.textContent="Deixa de jugar";q.onclick=()=>{game.on=false;saveGame();playBox(cur);toc(true)};d.appendChild(q);t.appendChild(d)}
 function card(i){const s=S[i],d=D[s.n],c=$("card"),nx=nextOf(i),pv=prevOf(i),fk=forks(i);
  c.innerHTML=stageHead(i)+`<h2>${i+1}. ${s.n}</h2><p class="v">${d.v}</p><div class="nav">${pv!=null?'<button id="prev">Enrere</button>':""}${fk?"":nx!=null?`<button id="next" class="go">Segueix ${BY[S[nx].m]}</button>`:'<button id="re" class="go">Torna a començar</button>'}</div>`+
  (fk?`<div class="fork"><h3>${fk[0]}</h3>${fk[1].map((o,k)=>`<button data-k="${k}"><b>${o[1]}</b><span>${o[2]}</span></button>`).join("")}</div>`:`<p class="src">${RT[route][0]}</p>`)+
@@ -451,7 +453,7 @@ function card(i){const s=S[i],d=D[s.n],c=$("card"),nx=nextOf(i),pv=prevOf(i),fk=
  `<h3>${d.o||d.r?"Què és real i què no":"Explicació històrica"}</h3><p>${d.h}</p>`+
  (d.l.length?`<h3>Per ampliar</h3>`+d.l.map(l=>`<p><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></p>`).join(""):"")+
  (d.o?`<p class="n">${["Transcripció provisional feta sobre la imatge, pendent de revisió.","Text pres del blog marinacatalana, no comprovat lletra per lletra.","Transcripció de Buchon i Tastu (1839), tal com la reprodueix l'article enllaçat. Els punts suspensius indiquen que el text continua.","Rètol del mapa.","Transcripció feta sobre la imatge, revisada i validada. Els claudàtors marquen el que no es llegeix bé.","Transcripció de Montserrat Galera, en l'article enllaçat.","Text de l'Atles segons l'edició de Diáfora (1975), tal com la reprodueix el blog marinacatalana.","Transcripció feta sobre la imatge i les publicacions enllaçades, pendent de la teva revisió. Els punts suspensius marquen el que no es llegeix."][d.s||0]}</p>`:"");
- if($("prev"))$("prev").onclick=()=>show(pv);if($("next"))$("next").onclick=()=>show(nx,true,i);for(const b of c.querySelectorAll(".fork button"))b.onclick=()=>{const o=fk[1][b.dataset.k];setRoute(o[0]);show(o[3],true,i)};if($("re"))$("re").onclick=()=>{got.clear();show(0)};
+ if($("prev"))$("prev").onclick=()=>show(pv);if($("next"))$("next").onclick=()=>show(nx,true,i);for(const b of c.querySelectorAll(".fork button"))b.onclick=()=>{const o=fk[1][b.dataset.k];setRoute(o[0]);show(o[3],true,i)};if(i===0&&!asked)for(const b of c.querySelectorAll(".fork button,#next")){const go=b.onclick;b.onclick=e=>ask(c,()=>go.call(b,e))}if($("re"))$("re").onclick=()=>{got.clear();show(0)};
  const fill=()=>{if(!c.contains(box))return;d.im.forEach((r,n)=>{const b=document.createElement("button");b.className="det";const im=new Image();im.src=IM[r.join(",")]||cut(r);im.alt=(n?"Llegenda: ":"Detall: ")+s.n;b.appendChild(im);b.onclick=()=>{$("big").src=im.src;z=1;setz(1);$("view").hidden=false};box.appendChild(b)})};
  const box=c.querySelector(".imgs");full.complete&&full.naturalWidth?fill():full.addEventListener("load",fill,{once:true});playBox(i);c.scrollTop=0}
 function show(i,ride,from){stop();cur=i;const s=S[i],jump=from!=null&&i!==from+1,m=jump?"nau":s.m,leg=jump?[S[from].p,...(JUMP[from+">"+i]||[]),s.p]:legs[i];
@@ -602,7 +604,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box){e.preventDefau
 function closeBook(){const b=$("book"),p=[b,$("bk"),$("lid"),$("tapa")];p.forEach(e=>e.style.transition="none");
  b.hidden=false;b.classList.remove("go","gone");b.classList.add("ope");$("tapa").hidden=false;void b.offsetWidth;
  p.forEach(e=>e.style.transition="");b.classList.remove("ope");$("opb").disabled=$("open").disabled=false;
- got.clear();setRoute("all");show(0);cover(true);$("help").open=true;$("opb").focus({preventScroll:true})}
+ got.clear();asked=false;setRoute("all");show(0);cover(true);$("help").open=true;$("opb").focus({preventScroll:true})}
 $("shut").onclick=()=>{toc(false);if(!$("pre").hidden)pre(false);closeBook()};
 for(const id of ["cov","pre"]){const b=document.createElement("button");b.className="home shut";b.textContent="📕 Tanca el llibre";b.onclick=()=>$("shut").onclick();$(id).appendChild(b)}
 const base=toc;toc=function(open){base(open);if(!open)return;$("toc").scrollTop=0;const t=$("tl"),first=t.firstChild;
