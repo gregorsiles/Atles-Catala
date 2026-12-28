@@ -1,0 +1,14 @@
+EL VIATGE DE L'ATLES - com penjar-lo a GitHub Pages
+Autoria: Gregor Siles, historiador.
+
+1. Descomprimeix el ZIP.
+2. A github.com, crea un repositori nou i públic, per exemple "viatge-atles".
+3. Dins del repositori: Add file > Upload files. Arrossega-hi TOTS els fitxers
+   (no la carpeta) i confirma amb Commit changes.
+4. Settings > Pages > Source: "Deploy from a branch"; branca "main", carpeta "/ (root)". Desa.
+5. Al cap d'uns minuts l'adreça serà https://USUARI.github.io/viatge-atles/
+
+Al mòbil: obre l'adreça i tria "Afegeix a la pantalla d'inici".
+
+Atenció: el repositori és públic, així que tothom podrà veure i baixar els fitxers,
+imatges i música incloses. Revisa abans les condicions d'ús de la BnF i de Pixabay.
